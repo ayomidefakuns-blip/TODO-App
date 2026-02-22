@@ -1,0 +1,43 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Todos</title></head>
+<body>
+  <h2>My Todos</h2>
+
+  <form method="POST" action="/logout">
+    <button type="submit">Logout</button>
+  </form>
+
+  <hr/>
+
+  <form method="POST" action="/todos">
+    <input name="title" placeholder="New task..." required />
+    <button type="submit">Add</button>
+  </form>
+
+  <p>
+    Filter:
+    <a href="/todos?filter=all">All</a> |
+    <a href="/todos?filter=pending">Pending</a> |
+    <a href="/todos?filter=completed">Completed</a>
+  </p>
+
+  <ul>
+    <% todos.forEach(todo => { %>
+      <li>
+        <strong>[<%= todo.status %>]</strong> <%= todo.title %>
+
+        <% if (todo.status === "pending") { %>
+          <form style="display:inline" method="POST" action="/todos/<%= todo._id %>/complete">
+            <button type="submit">Mark done</button>
+          </form>
+        <% } %>
+
+        <form style="display:inline" method="POST" action="/todos/<%= todo._id %>/delete">
+          <button type="submit">Delete</button>
+        </form>
+      </li>
+    <% }) %>
+  </ul>
+</body>
+</html>
